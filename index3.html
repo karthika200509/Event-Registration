@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #2193b0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea, button {
+      width: 90%;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    #session, #meal, #ticket{
+      width: 97%;
+    }
+
+    #Department, #year{
+      width: 97%;
+    }
+
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .checkbox input {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    button {
+      background: #007BFF;
+      color: #fff;
+      font-weight: bold;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .success {
+      display: none;
+      margin-top: 15px;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @media (max-width: 600px) {
+      .form-container {
+        padding: 20px;
+      }
+    } 
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2 style="color:black;">Event Registration</h2>
+    <form id="registrationForm">
+      <!-- Basic Info -->
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" name="phone" placeholder="*******210" pattern="[0-9]{10}" required>
+      
+      <label for="Department">Select Department *</label>
+      <select id="Department" name="Department" required>
+        <option value="">-- Select Department --</option>
+        <option value="1">CSE</option>
+        <option value="2">IT</option>
+        <option value="3">AI/ML</option>
+        <option value="4">IoT</option>
+        <option value="5">AIDS</option>
+        <option value="6">CST</option>
+        <option value="7">CSD</option>
+      </select>
+
+      <label for="year">Year of Study *</label>
+      <select id="year" name="year" required>
+        <option value="">-- Select Year --</option>
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+      </select>
+      
+      <!-- Event Preferences -->
+      <label for="session">Select Event *</label>
+      <select id="session" name="session" required>
+        <option value="">-- Choose Event --</option>
+        <optgroup label="Technical Events">
+        <!-- <option value="">-- Choose Event --</option> -->
+        <option value="1">Hackathon</option>
+        <option value="2">Paper Presentation</option>
+        <option value="3">Poster Presentation</option>
+        <option value="4">Project Expo</option>
+        <option value="5">Coding competition</option>
+        </optgroup>
+        <optgroup label="Non-Technical Events">
+          <option value="6">Dance Competition</option>
+          <option value="7">Solo singing</option>
+          <option value="8">Drama</option>
+        </optgroup>
+        <optgroup label="Workshops">
+          <option value="9">AI/ML</option>
+          <option value="10">IoT</option>
+          <option value="11">Cloud Computing</option>
+
+        </optgroup>"
+      </select>
+
+      <label for="meal">Meal Preference *</label>
+      <select id="meal" name="meal" required>
+        <option value="">-- Choose Meal --</option>
+        <option value="Veg">Vegetarian</option>
+        <option value="Non-Veg">Non-Vegetarian</option>
+        <option value="Vegan">Vegan</option>
+      </select>
+
+      <!-- Consent -->
+      <div class="checkbox">
+        <input type="checkbox" id="terms" required>
+        <label for="terms">I agree to the Terms & Conditions</label>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit">Register</button>
+      <div class="success" id="successMessage">🎉 Thank you for registering! A confirmation email will be sent.</div>
+    </form>
+  </div>
+
+  <script>
+  const form = document.getElementById("registrationForm");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault(); 
+    let formData = new FormData(form);
+
+    fetch("/register", {
+      method: "POST",
+      body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+      const successMessage = document.getElementById("successMessage");
+      successMessage.style.display = "block"; // show the success message
+      successMessage.textContent = "🎉 Registration Successful!"; // optional custom text
+      form.reset(); // optional: reset the form
+    })
+    .catch(error => {
+      console.error("Error submitting form:", error);
+    });
+  });
+</script>
+
+</body>
+</html>
